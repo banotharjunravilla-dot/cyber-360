@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBER 360 | Cybersecurity Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="logo">CYBER<span>360</span></div>
+    <div class="status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#passwordPanel">Password Checker</a>
+    <a href="#phishingPanel">Phishing Detector</a>
+    <a href="#quizPanel">Cyber Quiz</a>
+    <a href="#tipsPanel">Safety Tips</a>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <main id="dashboard">
+
+    <section class="hero">
+      <p class="eyebrow">NEXT GENERATION DIGITAL SECURITY</p>
+      <h1>CYBER <span>360</span></h1>
+      <h2>Your Personal Cybersecurity Dashboard</h2>
+      <p>
+        Learn, detect and protect yourself from digital threats
+        with interactive cybersecurity tools.
+      </p>
+    </section>
+
+    <!-- MODULE CARDS -->
+    <section class="modules">
+
+      <article class="glass-card">
+        <div class="card-icon">🔐</div>
+        <p class="module-number">MODULE 01</p>
+        <h2>Password Checker</h2>
+        <p>Check the strength of a sample password.</p>
+        <button class="open-btn" data-panel="passwordPanel">
+          ACCESS MODULE ↗
+        </button>
+      </article>
+
+      <article class="glass-card">
+        <div class="card-icon">🎣</div>
+        <p class="module-number">MODULE 02</p>
+        <h2>Phishing Detector</h2>
+        <p>Check URLs for common suspicious warning signs.</p>
+        <button class="open-btn" data-panel="phishingPanel">
+          ACCESS MODULE ↗
+        </button>
+      </article>
+
+      <article class="glass-card" id="quizCard">
+        <div class="card-icon">🧠</div>
+        <p class="module-number">MODULE 03</p>
+        <h2>Cyber Quiz</h2>
+        <p>Challenge yourself with 35 cybersecurity questions.</p>
+        <button class="open-btn" data-panel="quizPanel">
+          ACCESS MODULE ↗
+        </button>
+      </article>
+
+      <article class="glass-card">
+        <div class="card-icon">🛡️</div>
+        <p class="module-number">MODULE 04</p>
+        <h2>Safety Tips</h2>
+        <p>Discover practical ways to stay protected online.</p>
+        <button class="open-btn" data-panel="tipsPanel">
+          ACCESS MODULE ↗
+        </button>
+      </article>
+
+    </section>
+
+
+    <!-- MODULE 01: PASSWORD CHECKER -->
+    <section class="tool-panel" id="passwordPanel">
+
+      <button class="close-btn">✕ CLOSE</button>
+
+      <p class="module-number">MODULE 01</p>
+      <h2>🔐 Password Strength Checker</h2>
+      <p>Check a sample password locally in your browser.</p>
+
+      <div class="tool-content">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="Enter a sample password"
+          autocomplete="off"
+        >
+
+        <button id="showPassword">SHOW / HIDE</button>
+        <button id="checkPassword">ANALYZE PASSWORD</button>
+
+        <div class="meter">
+          <div id="passwordMeter"></div>
+        </div>
+
+        <h3 id="passwordResult">Waiting for analysis...</h3>
+        <p id="passwordAdvice"></p>
+
+        <p class="notice">
+          Educational checker only. Do not enter your real account password.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- MODULE 02: PHISHING DETECTOR -->
+    <section class="tool-panel" id="phishingPanel">
+
+      <button class="close-btn">✕ CLOSE</button>
+
+      <p class="module-number">MODULE 02</p>
+      <h2>🎣 Phishing URL Detector</h2>
+      <p>Check a URL for common suspicious patterns.</p>
+
+      <div class="tool-content">
+        <input
+          type="url"
+          id="urlInput"
+          placeholder="https://example.com"
+        >
+
+        <button id="checkUrl">SCAN URL</button>
+
+        <div id="urlResult" class="result-area">
+          Waiting for URL analysis...
+        </div>
+
+        <p class="notice">
+          This is a basic educational checker. It does not visit websites
+          or guarantee that a URL is safe.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- MODULE 03: CYBER QUIZ -->
+    <section class="tool-panel" id="quizPanel">
+
+      <button class="close-btn">✕ CLOSE</button>
+
+      <p class="module-number">MODULE 03</p>
+      <h2>🧠 Cybersecurity Quiz</h2>
+      <p>Complete 35 questions and test your cybersecurity knowledge.</p>
+
+      <div class="quiz-area">
+
+        <div class="quiz-stats">
+          <span id="questionCount">Question 0 / 35</span>
+          <span id="scoreCount">Score: 0</span>
+        </div>
+
+        <div class="meter">
+          <div id="quizMeter"></div>
+        </div>
+
+        <h3 id="questionText">
+          Ready to test your cybersecurity knowledge?
+        </h3>
+
+        <div id="answerOptions"></div>
+
+        <p id="quizFeedback" aria-live="polite"></p>
+
+        <button id="startQuiz">START QUIZ</button>
+
+        <button id="nextQuestion" hidden>
+          NEXT QUESTION →
+        </button>
+
+        <button id="restartQuiz" hidden>
+          NEW QUIZ
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MODULE 04: SAFETY TIPS -->
+    <section class="tool-panel" id="tipsPanel">
+
+      <button class="close-btn">✕ CLOSE</button>
+
+      <p class="module-number">MODULE 04</p>
+      <h2>🛡️ Cyber Safety Tips</h2>
+      <p>Explore these 15 practical cybersecurity recommendations.</p>
+
+      <div id="tipsList" class="tips-list"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>CYBER 360</h2>
+    <p>LEARN • DETECT • PROTECT</p>
+    <small>Cyber 360 — Student Cybersecurity Project</small>
+  </footer>
+
+  <!-- CONNECT JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script><script src="script.js"></script>
